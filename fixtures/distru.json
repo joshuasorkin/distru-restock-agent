@@ -1,0 +1,5617 @@
+{
+  "as_of": "2026-12-04T17:00:00Z",
+  "location": {
+    "id": "5e1c0d7a-0001-4000-8000-000000000000",
+    "name": "Main Warehouse (Oakland)"
+  },
+  "companies": [
+    {
+      "id": "a1f0c3b2-0003-4000-8000-000000000000",
+      "name": "Vendor A",
+      "legal_business_name": "Emerald Valley Farms LLC",
+      "relationship_type": {
+        "id": "rt-vendor",
+        "name": "Vendor"
+      },
+      "purchase_order_email": "orders@emeraldvalley.example",
+      "lead_time_days": 21,
+      "minimum_order_quantity": null,
+      "default_units_per_case": 10,
+      "active": true
+    },
+    {
+      "id": "b2e1d4c3-0004-4000-8000-000000000000",
+      "name": "Vendor B",
+      "legal_business_name": "Coastal Extracts Inc.",
+      "relationship_type": {
+        "id": "rt-vendor",
+        "name": "Vendor"
+      },
+      "purchase_order_email": "po@coastalextracts.example",
+      "lead_time_days": 45,
+      "minimum_order_quantity": 50,
+      "default_units_per_case": 10,
+      "active": true
+    },
+    {
+      "id": "c3d2e5f4-0005-4000-8000-000000000000",
+      "name": "Vendor C",
+      "legal_business_name": "Sunset Confections Co.",
+      "relationship_type": {
+        "id": "rt-vendor",
+        "name": "Vendor"
+      },
+      "purchase_order_email": null,
+      "lead_time_days": 14,
+      "minimum_order_quantity": null,
+      "default_units_per_case": 12,
+      "active": false
+    }
+  ],
+  "products": [
+    {
+      "id": "9a0d1c2e-0006-4000-8000-000000000000",
+      "sku": "EVF-BD-35",
+      "name": "Blue Dream Flower 3.5g",
+      "vendor": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "unit_cost": "12.00",
+      "unit_price": "25.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-0007-4000-8000-000000000000",
+      "sku": "EVF-OG-PR1",
+      "name": "OG Kush Pre-Roll 1g",
+      "vendor": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "unit_cost": "3.50",
+      "unit_price": "8.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-0008-4000-8000-000000000000",
+      "sku": "EVF-SD-V05",
+      "name": "Sour Diesel Vape 0.5g",
+      "vendor": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "unit_cost": "15.00",
+      "unit_price": "32.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-0009-4000-8000-000000000000",
+      "sku": "EVF-GL-LR1",
+      "name": "Gelato Live Resin 1g",
+      "vendor": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "unit_cost": null,
+      "unit_price": "45.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-000a-4000-8000-000000000000",
+      "sku": "EVF-WC-G10",
+      "name": "Wedding Cake Gummies 10pk",
+      "vendor": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "unit_cost": "9.00",
+      "unit_price": "20.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-000b-4000-8000-000000000000",
+      "sku": "EVF-JH-F7",
+      "name": "Jack Herer Flower 7g",
+      "vendor": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "unit_cost": "22.00",
+      "unit_price": "45.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-000c-4000-8000-000000000000",
+      "sku": "CE-CBD-T30",
+      "name": "CBD Tincture 30ml",
+      "vendor": {
+        "id": "b2e1d4c3-0004-4000-8000-000000000000",
+        "name": "Vendor B"
+      },
+      "unit_cost": "18.00",
+      "unit_price": "40.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-000d-4000-8000-000000000000",
+      "sku": "CE-NL-C1",
+      "name": "Northern Lights Cartridge 1g",
+      "vendor": {
+        "id": "b2e1d4c3-0004-4000-8000-000000000000",
+        "name": "Vendor B"
+      },
+      "unit_cost": "14.00",
+      "unit_price": "30.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-000e-4000-8000-000000000000",
+      "sku": "CE-PE-F35",
+      "name": "Pineapple Express Flower 3.5g",
+      "vendor": {
+        "id": "b2e1d4c3-0004-4000-8000-000000000000",
+        "name": "Vendor B"
+      },
+      "unit_cost": "11.00",
+      "unit_price": "24.00",
+      "units_per_case": null,
+      "is_active": true
+    },
+    {
+      "id": "9a0d1c2e-000f-4000-8000-000000000000",
+      "sku": "SC-ZK-CH",
+      "name": "Zkittlez Chocolate Bar 100mg",
+      "vendor": {
+        "id": "c3d2e5f4-0005-4000-8000-000000000000",
+        "name": "Vendor C"
+      },
+      "unit_cost": "4.00",
+      "unit_price": "12.00",
+      "units_per_case": null,
+      "is_active": true
+    }
+  ],
+  "inventory": [
+    {
+      "product_id": "9a0d1c2e-0006-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "120",
+      "available": "120",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-0007-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "0",
+      "available": "0",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-0008-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "20",
+      "available": "20",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-0009-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "5",
+      "available": "5",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-000a-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "30",
+      "available": "30",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-000b-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "10",
+      "available": "10",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-000c-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "25",
+      "available": "25",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-000d-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "20",
+      "available": "20",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-000e-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "40",
+      "available": "40",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    },
+    {
+      "product_id": "9a0d1c2e-000f-4000-8000-000000000000",
+      "location_id": "5e1c0d7a-0001-4000-8000-000000000000",
+      "active": "5",
+      "available": "5",
+      "reserved": "0",
+      "updated_datetime": "2026-12-03T17:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "0bde7a5e-0010-4000-8000-000000000000",
+      "order_number": "SO-5001",
+      "order_datetime": "2026-10-05T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-1",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-2",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-3",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-4",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-5",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-6",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-7",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-8",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-9",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0011-4000-8000-000000000000",
+      "order_number": "SO-5002",
+      "order_datetime": "2026-10-06T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-10",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-11",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-12",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-13",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-14",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-15",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-16",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0012-4000-8000-000000000000",
+      "order_number": "SO-5003",
+      "order_datetime": "2026-10-07T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-17",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-18",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-19",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-20",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-21",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-22",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-23",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-24",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0013-4000-8000-000000000000",
+      "order_number": "SO-5004",
+      "order_datetime": "2026-10-08T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-25",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-26",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-27",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-28",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-29",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-30",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-31",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0014-4000-8000-000000000000",
+      "order_number": "SO-5005",
+      "order_datetime": "2026-10-09T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-32",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-33",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-34",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-35",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-36",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-37",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-38",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0015-4000-8000-000000000000",
+      "order_number": "SO-5006",
+      "order_datetime": "2026-10-10T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-39",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-40",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-41",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-42",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-43",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-44",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-45",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0016-4000-8000-000000000000",
+      "order_number": "SO-5007",
+      "order_datetime": "2026-10-11T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-46",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-47",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-48",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-49",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-50",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-51",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-52",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-53",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0017-4000-8000-000000000000",
+      "order_number": "SO-5008",
+      "order_datetime": "2026-10-12T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-54",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-55",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-56",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-57",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-58",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-59",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-60",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0018-4000-8000-000000000000",
+      "order_number": "SO-5009",
+      "order_datetime": "2026-10-13T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-61",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-62",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-63",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-64",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-65",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-66",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-67",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0019-4000-8000-000000000000",
+      "order_number": "SO-5010",
+      "order_datetime": "2026-10-14T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-68",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-69",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-70",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-71",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-72",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-73",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-74",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-001a-4000-8000-000000000000",
+      "order_number": "SO-5011",
+      "order_datetime": "2026-10-15T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-75",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-76",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-77",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-78",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-79",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-80",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-81",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-82",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-001b-4000-8000-000000000000",
+      "order_number": "SO-5012",
+      "order_datetime": "2026-10-16T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-83",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-84",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-85",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-86",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-87",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-88",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-89",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-001c-4000-8000-000000000000",
+      "order_number": "SO-5013",
+      "order_datetime": "2026-10-17T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-90",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-91",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-92",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-93",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-94",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-95",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-96",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-97",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-001d-4000-8000-000000000000",
+      "order_number": "SO-5014",
+      "order_datetime": "2026-10-18T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-98",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-99",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-100",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-101",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-102",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-103",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-001e-4000-8000-000000000000",
+      "order_number": "SO-5015",
+      "order_datetime": "2026-10-19T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-104",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-105",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-106",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-107",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-108",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-109",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-110",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-111",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-112",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-001f-4000-8000-000000000000",
+      "order_number": "SO-5016",
+      "order_datetime": "2026-10-20T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-113",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-114",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-115",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-116",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-117",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-118",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0020-4000-8000-000000000000",
+      "order_number": "SO-5017",
+      "order_datetime": "2026-10-21T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-119",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-120",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-121",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-122",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-123",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-124",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-125",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-126",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0021-4000-8000-000000000000",
+      "order_number": "SO-5018",
+      "order_datetime": "2026-10-22T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-127",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-128",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-129",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-130",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-131",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-132",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0022-4000-8000-000000000000",
+      "order_number": "SO-5019",
+      "order_datetime": "2026-10-23T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-133",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-134",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-135",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-136",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-137",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-138",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-139",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-140",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-141",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0023-4000-8000-000000000000",
+      "order_number": "SO-5020",
+      "order_datetime": "2026-10-24T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-142",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-143",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-144",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-145",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-146",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-147",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0024-4000-8000-000000000000",
+      "order_number": "SO-5021",
+      "order_datetime": "2026-10-25T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-148",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-149",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-150",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-151",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-152",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-153",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-154",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-155",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0025-4000-8000-000000000000",
+      "order_number": "SO-5022",
+      "order_datetime": "2026-10-26T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-156",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-157",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-158",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-159",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-160",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-161",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0026-4000-8000-000000000000",
+      "order_number": "SO-5023",
+      "order_datetime": "2026-10-27T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-162",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-163",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-164",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-165",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-166",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-167",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-168",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-169",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-170",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0027-4000-8000-000000000000",
+      "order_number": "SO-5024",
+      "order_datetime": "2026-10-28T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-171",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-172",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-173",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-174",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-175",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-176",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-177",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0028-4000-8000-000000000000",
+      "order_number": "SO-5025",
+      "order_datetime": "2026-10-29T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-178",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-179",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-180",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-181",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-182",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-183",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-184",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-185",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0029-4000-8000-000000000000",
+      "order_number": "SO-5026",
+      "order_datetime": "2026-10-30T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-186",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-187",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-188",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-189",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-190",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-191",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-002a-4000-8000-000000000000",
+      "order_number": "SO-5027",
+      "order_datetime": "2026-10-31T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-192",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-193",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-194",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-195",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-196",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-197",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-198",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-199",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-002b-4000-8000-000000000000",
+      "order_number": "SO-5028",
+      "order_datetime": "2026-11-01T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-200",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-201",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-202",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-203",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-204",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-205",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-206",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-002c-4000-8000-000000000000",
+      "order_number": "SO-5029",
+      "order_datetime": "2026-11-02T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-207",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-208",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-209",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-210",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-211",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-212",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-213",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-214",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-002d-4000-8000-000000000000",
+      "order_number": "SO-5030",
+      "order_datetime": "2026-11-03T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-215",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-216",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-217",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-218",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-219",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-220",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-002e-4000-8000-000000000000",
+      "order_number": "SO-5031",
+      "order_datetime": "2026-11-04T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-221",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-222",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-223",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-224",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-225",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-226",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-227",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-228",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-002f-4000-8000-000000000000",
+      "order_number": "SO-5032",
+      "order_datetime": "2026-11-05T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-229",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-230",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-231",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-232",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-233",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-234",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-235",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0030-4000-8000-000000000000",
+      "order_number": "SO-5033",
+      "order_datetime": "2026-11-06T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-236",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-237",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-238",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-239",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-240",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-241",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-242",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-243",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0031-4000-8000-000000000000",
+      "order_number": "SO-5034",
+      "order_datetime": "2026-11-07T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-244",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-245",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-246",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-247",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-248",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-249",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0032-4000-8000-000000000000",
+      "order_number": "SO-5035",
+      "order_datetime": "2026-11-08T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-250",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-251",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-252",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-253",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-254",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-255",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-256",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-257",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-258",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0033-4000-8000-000000000000",
+      "order_number": "SO-5036",
+      "order_datetime": "2026-11-09T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-259",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-260",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-261",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-262",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-263",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-264",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0034-4000-8000-000000000000",
+      "order_number": "SO-5037",
+      "order_datetime": "2026-11-10T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-265",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-266",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-267",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-268",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-269",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-270",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-271",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-272",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-273",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0035-4000-8000-000000000000",
+      "order_number": "SO-5038",
+      "order_datetime": "2026-11-11T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-274",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-275",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-276",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-277",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-278",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0036-4000-8000-000000000000",
+      "order_number": "SO-5039",
+      "order_datetime": "2026-11-12T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-279",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-280",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-281",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-282",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-283",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-284",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-285",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-286",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-287",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0037-4000-8000-000000000000",
+      "order_number": "SO-5040",
+      "order_datetime": "2026-11-13T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-288",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-289",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-290",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-291",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-292",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-293",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0038-4000-8000-000000000000",
+      "order_number": "SO-5041",
+      "order_datetime": "2026-11-14T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-294",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-295",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-296",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-297",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-298",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-299",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-300",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-301",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-302",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0039-4000-8000-000000000000",
+      "order_number": "SO-5042",
+      "order_datetime": "2026-11-15T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-303",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-304",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-305",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-306",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-307",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-003a-4000-8000-000000000000",
+      "order_number": "SO-5043",
+      "order_datetime": "2026-11-16T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-308",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-309",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-310",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-311",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-312",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-313",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-314",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-315",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-316",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-003b-4000-8000-000000000000",
+      "order_number": "SO-5044",
+      "order_datetime": "2026-11-17T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-317",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-318",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-319",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-320",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-321",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-322",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-003c-4000-8000-000000000000",
+      "order_number": "SO-5045",
+      "order_datetime": "2026-11-18T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-323",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-324",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-325",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "1",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-326",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-327",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-328",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-329",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-330",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-331",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-003d-4000-8000-000000000000",
+      "order_number": "SO-5046",
+      "order_datetime": "2026-11-19T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-332",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-333",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-334",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-335",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-336",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-003e-4000-8000-000000000000",
+      "order_number": "SO-5047",
+      "order_datetime": "2026-11-20T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-337",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-338",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-339",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "3",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-340",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-341",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-342",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-343",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-344",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-345",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-003f-4000-8000-000000000000",
+      "order_number": "SO-5048",
+      "order_datetime": "2026-11-21T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-346",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-347",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-348",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "2",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-349",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-350",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-351",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-352",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0040-4000-8000-000000000000",
+      "order_number": "SO-5049",
+      "order_datetime": "2026-11-22T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-353",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-354",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-355",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "3",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-356",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-357",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-358",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-359",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-360",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-361",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0041-4000-8000-000000000000",
+      "order_number": "SO-5050",
+      "order_datetime": "2026-11-23T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-362",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-363",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-364",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "2",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-365",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-366",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-367",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0042-4000-8000-000000000000",
+      "order_number": "SO-5051",
+      "order_datetime": "2026-11-24T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-368",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-369",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-370",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "3",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-371",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-372",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-373",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-374",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-375",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-376",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0043-4000-8000-000000000000",
+      "order_number": "SO-5052",
+      "order_datetime": "2026-11-25T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-377",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-378",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-379",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "2",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-380",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-381",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-382",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-383",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0044-4000-8000-000000000000",
+      "order_number": "SO-5053",
+      "order_datetime": "2026-11-26T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-384",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-385",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-386",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "3",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-387",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-388",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-389",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-390",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-391",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0045-4000-8000-000000000000",
+      "order_number": "SO-5054",
+      "order_datetime": "2026-11-27T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-392",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-393",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-394",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "2",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-395",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-396",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-397",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-398",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0046-4000-8000-000000000000",
+      "order_number": "SO-5055",
+      "order_datetime": "2026-11-28T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-399",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-400",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-401",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "3",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-402",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-403",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-404",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-405",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-406",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-407",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0047-4000-8000-000000000000",
+      "order_number": "SO-5056",
+      "order_datetime": "2026-11-29T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-408",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-409",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-410",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "2",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-411",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-412",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-413",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-414",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0048-4000-8000-000000000000",
+      "order_number": "SO-5057",
+      "order_datetime": "2026-11-30T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-415",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-416",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-417",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "3",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-418",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-419",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-420",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-421",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-422",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-0049-4000-8000-000000000000",
+      "order_number": "SO-5058",
+      "order_datetime": "2026-12-01T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-423",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-424",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-425",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "2",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-426",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-427",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-428",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-429",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-004a-4000-8000-000000000000",
+      "order_number": "SO-5059",
+      "order_datetime": "2026-12-02T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-430",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-431",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-432",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "3",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-433",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "1",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-434",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "2",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-435",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-436",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "1",
+          "price": "30.00"
+        },
+        {
+          "id": "soi-437",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        },
+        {
+          "id": "soi-438",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "1",
+          "price": "12.00"
+        }
+      ]
+    },
+    {
+      "id": "0bde7a5e-004b-4000-8000-000000000000",
+      "order_number": "SO-5060",
+      "order_datetime": "2026-12-03T17:00:00.000Z",
+      "status": "COMPLETED",
+      "company": {
+        "id": "c0570a11-0002-4000-8000-000000000000",
+        "name": "Green Leaf Dispensary"
+      },
+      "items": [
+        {
+          "id": "soi-439",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "1",
+          "price": "25.00"
+        },
+        {
+          "id": "soi-440",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "2",
+          "price": "8.00"
+        },
+        {
+          "id": "soi-441",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "2",
+          "price": "32.00"
+        },
+        {
+          "id": "soi-442",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "1",
+          "price": "20.00"
+        },
+        {
+          "id": "soi-443",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "3",
+          "price": "45.00"
+        },
+        {
+          "id": "soi-444",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "2",
+          "price": "24.00"
+        }
+      ]
+    }
+  ],
+  "purchases": [
+    {
+      "id": "70c4a5e1-004c-4000-8000-000000000000",
+      "purchase_number": "PO-1001",
+      "company": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "status": "COMPLETED",
+      "order_datetime": "2026-09-20T17:00:00.000Z",
+      "items": [
+        {
+          "id": "poi-PO-1001-1",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "100",
+          "received_quantity": "100",
+          "price": "12.00"
+        },
+        {
+          "id": "poi-PO-1001-2",
+          "product": {
+            "id": "9a0d1c2e-0007-4000-8000-000000000000",
+            "sku": "EVF-OG-PR1",
+            "name": "OG Kush Pre-Roll 1g"
+          },
+          "quantity": "100",
+          "received_quantity": "100",
+          "price": "3.50"
+        },
+        {
+          "id": "poi-PO-1001-3",
+          "product": {
+            "id": "9a0d1c2e-0008-4000-8000-000000000000",
+            "sku": "EVF-SD-V05",
+            "name": "Sour Diesel Vape 0.5g"
+          },
+          "quantity": "50",
+          "received_quantity": "50",
+          "price": "15.00"
+        },
+        {
+          "id": "poi-PO-1001-4",
+          "product": {
+            "id": "9a0d1c2e-0009-4000-8000-000000000000",
+            "sku": "EVF-GL-LR1",
+            "name": "Gelato Live Resin 1g"
+          },
+          "quantity": "40",
+          "received_quantity": "40",
+          "price": "0.00"
+        },
+        {
+          "id": "poi-PO-1001-5",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "60",
+          "received_quantity": "60",
+          "price": "9.00"
+        },
+        {
+          "id": "poi-PO-1001-6",
+          "product": {
+            "id": "9a0d1c2e-000b-4000-8000-000000000000",
+            "sku": "EVF-JH-F7",
+            "name": "Jack Herer Flower 7g"
+          },
+          "quantity": "40",
+          "received_quantity": "40",
+          "price": "22.00"
+        }
+      ],
+      "total": "3720.00",
+      "description": null
+    },
+    {
+      "id": "70c4a5e1-004d-4000-8000-000000000000",
+      "purchase_number": "PO-1002",
+      "company": {
+        "id": "b2e1d4c3-0004-4000-8000-000000000000",
+        "name": "Vendor B"
+      },
+      "status": "COMPLETED",
+      "order_datetime": "2026-09-15T17:00:00.000Z",
+      "items": [
+        {
+          "id": "poi-PO-1002-1",
+          "product": {
+            "id": "9a0d1c2e-000c-4000-8000-000000000000",
+            "sku": "CE-CBD-T30",
+            "name": "CBD Tincture 30ml"
+          },
+          "quantity": "24",
+          "received_quantity": "24",
+          "price": "18.00"
+        },
+        {
+          "id": "poi-PO-1002-2",
+          "product": {
+            "id": "9a0d1c2e-000d-4000-8000-000000000000",
+            "sku": "CE-NL-C1",
+            "name": "Northern Lights Cartridge 1g"
+          },
+          "quantity": "50",
+          "received_quantity": "50",
+          "price": "14.00"
+        },
+        {
+          "id": "poi-PO-1002-3",
+          "product": {
+            "id": "9a0d1c2e-000e-4000-8000-000000000000",
+            "sku": "CE-PE-F35",
+            "name": "Pineapple Express Flower 3.5g"
+          },
+          "quantity": "80",
+          "received_quantity": "80",
+          "price": "11.00"
+        }
+      ],
+      "total": "2012.00",
+      "description": null
+    },
+    {
+      "id": "70c4a5e1-004e-4000-8000-000000000000",
+      "purchase_number": "PO-1003",
+      "company": {
+        "id": "c3d2e5f4-0005-4000-8000-000000000000",
+        "name": "Vendor C"
+      },
+      "status": "COMPLETED",
+      "order_datetime": "2026-09-05T17:00:00.000Z",
+      "items": [
+        {
+          "id": "poi-PO-1003-1",
+          "product": {
+            "id": "9a0d1c2e-000f-4000-8000-000000000000",
+            "sku": "SC-ZK-CH",
+            "name": "Zkittlez Chocolate Bar 100mg"
+          },
+          "quantity": "48",
+          "received_quantity": "48",
+          "price": "4.00"
+        }
+      ],
+      "total": "192.00",
+      "description": null
+    },
+    {
+      "id": "70c4a5e1-004f-4000-8000-000000000000",
+      "purchase_number": "PO-1004",
+      "company": {
+        "id": "a1f0c3b2-0003-4000-8000-000000000000",
+        "name": "Vendor A"
+      },
+      "status": "DELIVERING",
+      "order_datetime": "2026-11-29T17:00:00.000Z",
+      "items": [
+        {
+          "id": "poi-PO-1004-1",
+          "product": {
+            "id": "9a0d1c2e-000a-4000-8000-000000000000",
+            "sku": "EVF-WC-G10",
+            "name": "Wedding Cake Gummies 10pk"
+          },
+          "quantity": "40",
+          "received_quantity": "0",
+          "price": "9.00"
+        },
+        {
+          "id": "poi-PO-1004-2",
+          "product": {
+            "id": "9a0d1c2e-0006-4000-8000-000000000000",
+            "sku": "EVF-BD-35",
+            "name": "Blue Dream Flower 3.5g"
+          },
+          "quantity": "30",
+          "received_quantity": "0",
+          "price": "12.00"
+        }
+      ],
+      "total": "720.00",
+      "description": null
+    }
+  ]
+}
