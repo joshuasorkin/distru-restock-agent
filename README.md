@@ -2,7 +2,7 @@
 
 A LangGraph agent that drafts purchase orders through an MCP server over Distru-shaped data, and writes nothing without a person's approval. Distru's AI Order Agent covers the selling side; this covers buying: what to reorder, from whom, and how much.
 
-**Live demo:** LIVE_URL (the page, plus the hosted MCP endpoint at `LIVE_URL/mcp`)
+**Live demo:** https://distru-restock-agent.fly.dev (the page, plus the hosted MCP endpoint at `https://distru-restock-agent.fly.dev/mcp`)
 **2-minute walkthrough:** _video link to come_
 
 ## Design principle: code decides, the model explains
@@ -95,7 +95,7 @@ Claude Desktop (`claude_desktop_config.json`):
 { "mcpServers": { "distru-restock": { "command": "npx", "args": ["tsx", "/path/to/distru-restock-agent/src/mcp/server.ts"] } } }
 ```
 
-Hosted, over HTTP: `claude mcp add --transport http distru-restock LIVE_URL/mcp`, or add `LIVE_URL/mcp` as a custom connector in Claude. Then ask "what should I reorder from Vendor A?". Claude gets a preview, and creating the PO needs its `preview_id`.
+Hosted, over HTTP: `claude mcp add --transport http distru-restock https://distru-restock-agent.fly.dev/mcp`, or add `https://distru-restock-agent.fly.dev/mcp` as a custom connector in Claude. Then ask "what should I reorder from Vendor A?". Claude gets a preview, and creating the PO needs its `preview_id`.
 
 ## Fixture data, shaped like Distru's API
 
