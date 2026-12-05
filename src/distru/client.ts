@@ -70,7 +70,7 @@ export class FixtureDistruClient implements DistruClient {
 
   async listOrders(filter: { since?: Date } = {}): Promise<SalesOrder[]> {
     const since = filter.since?.getTime() ?? -Infinity;
-    return clone(this.data.orders.filter((o) => new Date(o.order_datetime).getTime() > since));
+    return clone(this.data.orders.filter((o) => new Date(o.order_datetime).getTime() >= since));
   }
 
   async listPurchases(): Promise<PurchaseOrder[]> {
