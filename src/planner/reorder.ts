@@ -130,36 +130,15 @@ export function planLine(vendor: VendorTerms, p: ProductStats, opts: PlanOptions
   }
 
   const noSales = p.units_sold_60d === 0;
-  if (noSales) {
-    qty = 0;
-    flags.push("NO_SALES_HISTORY");
-    notes.push("No units sold in 60 days; left out of the order for a person to review.");
-  }
-  if (!noSales && rate_14d > 2 * daily_velocity) {
-    flags.push("SALES_SPIKE");
-    notes.push(
-      `Last 14 days sold ${round(rate_14d, 2)}/day vs ${round(daily_velocity, 2)}/day over 60 days; the formula uses the 60-day rate.`,
-    );
-  }
-  if (p.unit_cost === null) {
-    flags.push("MISSING_COST");
-    notes.push("Unit cost is missing in Distru; this line cannot be ordered until it is set.");
-  }
-  if (!vendor.active) {
-    flags.push("INACTIVE_VENDOR");
-    notes.push(`${vendor.name} is inactive; this line cannot be ordered.`);
-  }
-  if (p.last_po_qty !== null && qty > 3 * p.last_po_qty) {
-    flags.push("LARGE_ORDER");
-    notes.push(`Qty ${qty} is more than 3× the last PO quantity of ${p.last_po_qty}.`);
-  }
+  if (noSales) qty = 0;
+  const assessed = assessQty(vendor, p, qty);
+  flags.push(...assessed.flags);
+  notes.push(...assessed.notes);
 
   let status: LineStatus;
   if (noSales) status = "excluded";
   else if (qty === 0) status = "no_reorder";
-  else if (flags.some((f) => BLOCKING_FLAGS.includes(f))) status = "blocked";
-  else if (flags.length > 0) status = "warned";
-  else status = "ok";
+  else status = statusFor(flags);
 
   return {
     ...p,
@@ -180,7 +159,50 @@ export function planLine(vendor: VendorTerms, p: ProductStats, opts: PlanOptions
   };
 }
 
-export const isOrderable = (l: Pick<PlanLine, "status">) => l.status === "ok" || l.status === "warned";
+/**
+ * Flags that depend on the product and a given qty, but not on how qty was chosen.
+ * Used by the planner and again by the preview, which never trusts a caller's quantities.
+ */
+export function assessQty(
+  vendor: VendorTerms,
+  p: ProductStats,
+  qty: number,
+): { flags: Flag[]; notes: string[] } {
+  const flags: Flag[] = [];
+  const notes: string[] = [];
+  const daily_velocity = p.units_sold_60d / VELOCITY_WINDOW_DAYS;
+  const rate_14d = p.units_sold_14d / SPIKE_WINDOW_DAYS;
+
+  if (p.units_sold_60d === 0) {
+    flags.push("NO_SALES_HISTORY");
+    notes.push("No units sold in 60 days; left out of the order for a person to review.");
+  } else if (rate_14d > 2 * daily_velocity) {
+    flags.push("SALES_SPIKE");
+    notes.push(
+      `Last 14 days sold ${round(rate_14d, 2)}/day vs ${round(daily_velocity, 2)}/day over 60 days; the formula uses the 60-day rate.`,
+    );
+  }
+  if (p.unit_cost === null) {
+    flags.push("MISSING_COST");
+    notes.push("Unit cost is missing in Distru; this line cannot be ordered until it is set.");
+  }
+  if (!vendor.active) {
+    flags.push("INACTIVE_VENDOR");
+    notes.push(`${vendor.name} is inactive; this line cannot be ordered.`);
+  }
+  if (p.last_po_qty !== null && qty > 3 * p.last_po_qty) {
+    flags.push("LARGE_ORDER");
+    notes.push(`Qty ${qty} is more than 3× the last PO quantity of ${p.last_po_qty}.`);
+  }
+  return { flags, notes };
+}
+
+export function statusFor(flags: readonly Flag[]): LineStatus {
+  if (flags.some((f) => BLOCKING_FLAGS.includes(f))) return "blocked";
+  return flags.length > 0 ? "warned" : "ok";
+}
+
+export const isOrderable =(l: Pick<PlanLine, "status">) => l.status === "ok" || l.status === "warned";
 
 export function planRestock(vendor: VendorTerms, products: ProductStats[], opts: PlanOptions = {}): RestockPlan {
   const lines = products.map((p) => planLine(vendor, p, opts));
