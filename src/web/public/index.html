@@ -81,7 +81,11 @@
   .o-previewed { color: #2f5bb7; } .o-created { color: var(--ok); } .o-refused { color: var(--bad); } .o-rejected { color: var(--warn); }
   code.cmd { display: block; padding: 8px 10px; background: #1d2320; color: #e7efe9; border-radius: 8px; font-family: var(--mono); font-size: 12px; word-break: break-all; }
   .err { color: var(--bad); margin-top: 8px; }
-  .hidden { display: none; }
+  [hidden] { display: none !important; }
+  .links { margin: 10px 0 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .links a { color: var(--brand); font-weight: 600; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .noscript { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
   input[type=text] { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; width: 180px; }
   ol.rules { padding-left: 20px; margin: 6px 0 0; font-size: 13.5px; }
   ol.rules li { margin-bottom: 4px; }
@@ -95,7 +99,13 @@
   <p class="lede">A LangGraph agent drafts purchase orders through an MCP server over Distru-shaped data.
     <b>Code decides, the model explains:</b> quantities come from a fixed formula, Claude only reads the request and explains the draft,
     and the server refuses any write that doesn't come from a preview it issued and a person approved.</p>
-  <span class="banner" id="modeBanner">Loading…</span>
+  <span class="banner" id="modeBanner">Replay mode: Claude's answers were recorded from a real run. Planning, the guardrails and the writes all run live, in your own sandbox.</span>
+  <p class="links">
+    <a href="https://github.com/joshuasorkin/distru-restock-agent">Source code on GitHub</a>
+    <a href="https://github.com/joshuasorkin/distru-restock-agent#guardrails">How the guardrails work</a>
+    <a href="#use-from-claude">Connect it to Claude</a>
+  </p>
+  <noscript><p class="noscript">The interactive demo needs JavaScript. Without it you can still read the guardrails below, connect the MCP server to Claude, or read the source on GitHub.</p></noscript>
 </header>
 
 <main>
@@ -104,7 +114,7 @@
 
     <div class="card">
       <h2>1 · Pick a request</h2>
-      <div class="presets" id="presets"></div>
+      <div class="presets" id="presets">{{PRESETS}}</div>
       <div class="row" style="margin-top:12px">
         <button class="primary" id="runBtn" disabled>Run the agent</button>
         <span class="src" id="runHint">Each run gets its own sandbox copy of the data.</span>
@@ -112,13 +122,13 @@
       <div class="err" id="runErr"></div>
     </div>
 
-    <div class="card hidden" id="clarifyCard">
+    <div class="card" id="clarifyCard" hidden>
       <h2>Which vendor?</h2>
       <p class="src">The model couldn't tell which vendor you meant, so the graph paused to ask.</p>
       <div class="row" id="clarifyOpts"></div>
     </div>
 
-    <div class="card hidden" id="planCard">
+    <div class="card" id="planCard" hidden>
       <h2>2 · Plan <span class="src">(plan_restock: deterministic code, no model)</span></h2>
       <div class="kv" id="parsed" style="margin-bottom:10px"></div>
       <p class="src mono">need = ceil(velocity × growth × (lead time + coverage)) − on hand − in transit → round up to case pack → raise to MOQ</p>
@@ -126,30 +136,36 @@
       <ul class="notes" id="planNotes"></ul>
     </div>
 
-    <div class="card hidden" id="previewCard">
+    <div class="card" id="previewCard" hidden>
       <h2>3 · Preview <span class="src">(preview_purchase_order: a dry run that writes nothing)</span></h2>
       <div class="kv" id="previewMeta" style="margin-bottom:10px"></div>
       <div class="scroll"><table id="previewTable"></table></div>
       <div class="row" style="margin-top:10px"><span class="spacer"></span><span class="total" id="previewTotal"></span></div>
     </div>
 
-    <div class="card hidden" id="summaryCard">
+    <div class="card" id="summaryCard" hidden>
       <h2>4 · Explanation <span class="src" id="summarySrc"></span></h2>
       <div class="summary" id="summary"></div>
     </div>
 
-    <div class="card hidden" id="approveCard">
+    <div class="card" id="approveCard" hidden>
       <h2>5 · Your decision <span class="src">(LangGraph interrupt: the graph is paused until you answer)</span></h2>
-      <div class="row">
-        <label class="src" for="who">Approved by</label>
-        <input type="text" id="who" value="web visitor" maxlength="40">
-        <button class="primary" id="approveBtn">Approve and create PO</button>
-        <button class="secondary" id="rejectBtn">Reject</button>
+      <div id="decisionControls">
+        <div class="row">
+          <label for="who">Your name</label>
+          <input type="text" id="who" value="web visitor" maxlength="40">
+          <span class="src">saved on the PO and in the audit log as <span class="mono">approved_by</span></span>
+        </div>
+        <div class="row" role="group" aria-label="Decision" style="margin-top:12px">
+          <button class="primary" id="approveBtn">Approve and create PO</button>
+          <span class="src">or</span>
+          <button class="secondary" id="rejectBtn">Reject (writes nothing)</button>
+        </div>
       </div>
       <div id="resultBox"></div>
     </div>
 
-    <div class="card hidden" id="breakCard">
+    <div class="card" id="breakCard" hidden>
       <h2>Try to break it</h2>
       <p class="src">Each attempt calls the real <span class="mono">create_purchase_order</span> MCP tool in your sandbox. The refusal comes from the server's own checks, not from a prompt.</p>
       <div class="attempts">
@@ -166,7 +182,7 @@
   <aside class="side">
     <div class="card">
       <h2>Audit log <span class="src">(this sandbox; append-only)</span></h2>
-      <div class="audit" id="audit"><span class="src">Every preview, write and refusal adds one line.</span></div>
+      <div class="audit" id="audit"><p class="src">Empty until you run the agent. Every preview, write and refusal adds one line here.</p></div>
     </div>
     <div class="card">
       <h2>Guardrails, in server code</h2>
@@ -178,12 +194,12 @@
         <li>Every preview, write and refusal is <b>audited</b>.</li>
       </ol>
     </div>
-    <div class="card">
+    <div class="card" id="use-from-claude">
       <h2>Use it from Claude</h2>
       <p class="src">The same MCP server is live at this URL, with the same guardrails. Each connection gets a fresh sandbox.</p>
-      <code class="cmd" id="mcpUrl"></code>
+      <code class="cmd" id="mcpUrl">{{MCP_URL}}</code>
       <h3>Claude Code</h3>
-      <code class="cmd" id="ccCmd"></code>
+      <code class="cmd" id="ccCmd">claude mcp add --transport http distru-restock {{MCP_URL}}</code>
       <h3>Claude (web or desktop)</h3>
       <p class="src">Settings → Connectors → Add custom connector, and paste the URL above. Then ask "what should I reorder from Vendor A?"</p>
     </div>
@@ -199,9 +215,6 @@ const STEPS = [["parse_request", "LLM"], ["plan_restock", "code"], ["preview_ord
 
 let presets = [], selected = null, run = null, busy = false, timer = null;
 
-const origin = location.origin;
-$("mcpUrl").textContent = origin + "/mcp";
-$("ccCmd").textContent = `claude mcp add --transport http distru-restock ${origin}/mcp`;
 
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -241,7 +254,7 @@ function renderPresets() {
 }
 
 function renderPlan(plan, parsed) {
-  $("planCard").classList.remove("hidden");
+  $("planCard").hidden = false;
   $("parsed").innerHTML = parsed ? `
     <dt>Vendor</dt><dd>${esc(parsed.vendor)} <span class="src">(lead time ${plan.vendor.lead_time_days} days${plan.vendor.minimum_order_quantity ? `, MOQ ${plan.vendor.minimum_order_quantity}` : ""}${plan.vendor.active ? "" : ", <b>inactive</b>"})</span></dd>
     <dt>Coverage</dt><dd>${parsed.coverage_days} days after lead time → target ${plan.vendor.lead_time_days + parsed.coverage_days} days</dd>
@@ -255,7 +268,7 @@ function renderPlan(plan, parsed) {
 }
 
 function renderPreview(p, sandbox) {
-  $("previewCard").classList.remove("hidden");
+  $("previewCard").hidden = false;
   const offset = (sandbox?.clock_offset_minutes || 0) * 60000;
   const tick = () => {
     const left = new Date(p.expires_at).getTime() - (Date.now() + offset);
@@ -307,31 +320,31 @@ function render() {
   renderSteps();
   renderPresets();
   const s = run;
-  ["clarifyCard", "planCard", "previewCard", "summaryCard", "approveCard", "breakCard"].forEach((id) => $(id).classList.add("hidden"));
+  ["clarifyCard", "planCard", "previewCard", "summaryCard", "approveCard", "breakCard"].forEach((id) => { $(id).hidden = true; });
   if (!s) return;
   if (s.interrupt?.kind === "clarify_vendor") {
-    $("clarifyCard").classList.remove("hidden");
+    $("clarifyCard").hidden = false;
     $("clarifyOpts").innerHTML = s.interrupt.options.map((o) => `<button class="secondary" data-vendor="${esc(o.id)}">${esc(o.name)}${o.active ? "" : " (inactive)"}</button>`).join("");
   }
   if (s.plan) renderPlan(s.plan, s.parsed);
   if (s.preview) renderPreview(s.preview, s.sandbox);
   if (s.summary) {
-    $("summaryCard").classList.remove("hidden");
+    $("summaryCard").hidden = false;
     $("summary").textContent = s.summary;
     $("summarySrc").textContent = s.summary_source === "model" ? "(written by Claude just now; it cannot change quantities)"
       : s.summary_source === "replay" ? "(written by Claude, replayed from a recorded run; it cannot change quantities)"
       : "(template text: no recorded model answer for this state)";
   }
   if (s.preview || (s.done && s.plan)) {
-    $("approveCard").classList.remove("hidden");
+    $("approveCard").hidden = false;
     const waiting = s.interrupt?.kind === "approve";
     $("approveBtn").disabled = !waiting || busy;
     $("rejectBtn").disabled = !waiting || busy;
-    $("approveBtn").parentElement.classList.toggle("hidden", !s.preview);
+    $("decisionControls").hidden = !s.preview;
     renderResult(s);
   }
   if (s.preview) {
-    $("breakCard").classList.remove("hidden");
+    $("breakCard").hidden = false;
     const open = s.interrupt?.kind === "approve";
     document.querySelectorAll("[data-break]").forEach((b) => {
       const k = b.dataset.break;
@@ -388,9 +401,7 @@ document.querySelectorAll("[data-break]").forEach((b) => b.addEventListener("cli
   try {
     const r = await api("/api/presets");
     presets = r.presets; selected = 0;
-    $("modeBanner").textContent = r.llm_mode === "replay"
-      ? "Replay mode: Claude's answers were recorded from a real run. Planning, the guardrails and the writes all run live, in your own sandbox."
-      : `Live mode: Claude is called for each run (LLM_MODE=${r.llm_mode}).`;
+    if (r.llm_mode !== "replay") $("modeBanner").textContent = `Live mode: Claude is called for each run (LLM_MODE=${r.llm_mode}).`;
   } catch (e) { $("modeBanner").textContent = "Could not reach the demo server."; }
   render();
 })();

@@ -28,6 +28,11 @@ const ALLOWED_HOSTS = (process.env.ALLOWED_HOSTS ?? "").split(",").map((h) => h.
 const llm = createLlmSteps(LLM_MODE);
 const sessions = new McpSessionManager({ maxSessions: Number(process.env.MAX_SESSIONS ?? 60) });
 const page = readFileSync(new URL("./public/index.html", import.meta.url), "utf8");
+const escapeHtml = (x: string) => x.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+/** Server-rendered preset list, so it reads without JavaScript; the page script replaces it. */
+const presetsHtml = PRESETS.map(
+  (p, i) => `<button class="preset" data-i="${i}"><div class="q">“${escapeHtml(p.request)}”</div><div class="s">${escapeHtml(p.shows)}</div></button>`,
+).join("");
 
 // ---------- small helpers ----------
 
@@ -287,6 +292,14 @@ async function tryToBreak(body: any) {
   return { attempt: body.kind, ...r, run: view(run) };
 }
 
+/** PUBLIC_URL if set (production), else the origin this request came in on. Only safe host characters. */
+function publicOrigin(req: IncomingMessage): string {
+  if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.replace(/\/+$/, "");
+  const host = (req.headers.host ?? `localhost:${PORT}`).replace(/[^a-zA-Z0-9.:\-[\]]/g, "");
+  const proto = req.headers["x-forwarded-proto"] === "https" ? "https" : "http";
+  return `${proto}://${host}`;
+}
+
 // ---------- routing ----------
 
 const server = createServer(async (req, res) => {
@@ -304,7 +317,8 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" });
-      return res.end(page);
+      // The MCP address goes into the HTML as plain text, so it can be read and copied without JavaScript.
+      return res.end(page.replaceAll("{{MCP_URL}}", `${publicOrigin(req)}/mcp`).replace("{{PRESETS}}", presetsHtml));
     }
     if (req.method === "GET" && url.pathname === "/healthz") {
       return send(res, 200, { ok: true, llm_mode: llm.mode, runs: runs.size, mcp_sessions: sessions.size });

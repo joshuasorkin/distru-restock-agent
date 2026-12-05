@@ -7,6 +7,7 @@ primary_region = "sjc"
 
 [env]
   LLM_MODE = "replay"
+  PUBLIC_URL = "https://distru-restock-agent.fly.dev"
   DISTRU_MODE = "fixture"
   PORT = "8080"
   MAX_SESSIONS = "60"
