@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restock Agent · Distru demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f7a4d%22/></svg>">
+<style>
+  :root {
+    --bg: #f6f7f5; --card: #fff; --ink: #1d2320; --muted: #5f6a64; --line: #e2e6e3;
+    --brand: #1f7a4d; --brand-ink: #fff; --ok: #1f7a4d; --warn: #9a6200; --warn-bg: #fff4dc;
+    --bad: #b3261e; --bad-bg: #fde8e6; --dim-bg: #eef1ef; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 28px 24px 8px; max-width: 1280px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.01em; }
+  h2 { margin: 0 0 10px; font-size: 16px; }
+  h3 { margin: 16px 0 8px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 0 0 8px; }
+  .lede { color: var(--muted); max-width: 820px; }
+  .banner { margin-top: 10px; display: inline-block; padding: 6px 10px; border-radius: 8px; background: var(--dim-bg); color: var(--muted); font-size: 13px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 12px 24px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 40px; } header { padding: 20px 12px 8px; } }
+  td:first-child .mono { white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .step { font-size: 12px; padding: 4px 9px; border-radius: 999px; background: var(--dim-bg); color: var(--muted); border: 1px solid transparent; }
+  .step b { font-weight: 600; }
+  .step.done { background: #e3f2e9; color: var(--ok); }
+  .step.current { border-color: var(--brand); color: var(--brand); background: #fff; }
+  .step.skipped { text-decoration: line-through; opacity: .6; }
+  .presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .preset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; background: #fff; text-align: left; font: inherit; color: inherit; }
+  .preset:hover { border-color: #b9c4bd; }
+  .preset.sel { border-color: var(--brand); box-shadow: 0 0 0 2px #1f7a4d22; }
+  .preset .q { font-weight: 600; margin-bottom: 4px; }
+  .preset .s { font-size: 13px; color: var(--muted); }
+  button.primary, button.secondary, button.danger { font: inherit; border-radius: 8px; padding: 8px 14px; cursor: pointer; border: 1px solid transparent; }
+  button.primary { background: var(--brand); color: var(--brand-ink); }
+  button.secondary { background: #fff; border-color: var(--line); color: var(--ink); }
+  button.danger { background: #fff; border-color: #e7b9b5; color: var(--bad); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th.l, td.l { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  tr.muted td { color: var(--muted); }
+  tr.blocked td { background: var(--bad-bg); }
+  .scroll { overflow-x: auto; }
+  td.wrap, td:first-child { white-space: normal; }
+  td.wrap { min-width: 120px; }
+  .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; margin: 1px 2px 1px 0; }
+  .chip.ok { background: #e3f2e9; color: var(--ok); }
+  .chip.warned { background: var(--warn-bg); color: var(--warn); }
+  .chip.blocked { background: var(--bad-bg); color: var(--bad); }
+  .chip.excluded, .chip.no_reorder { background: var(--dim-bg); color: var(--muted); }
+  .chip.flag { background: #f1eefb; color: #5b3fa8; }
+  .chip.flag.block { background: var(--bad-bg); color: var(--bad); }
+  .mono { font-family: var(--mono); font-size: 12.5px; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+  .notes { font-size: 13px; color: var(--muted); margin: 8px 0 0; padding-left: 18px; }
+  .summary { white-space: pre-wrap; background: #fafbfa; border-left: 3px solid var(--brand); padding: 10px 12px; border-radius: 6px; }
+  .src { font-size: 12px; color: var(--muted); }
+  .total { font-size: 18px; font-weight: 700; }
+  .result { padding: 12px; border-radius: 8px; margin-top: 10px; }
+  .result.good { background: #e3f2e9; color: #134d31; }
+  .result.bad { background: var(--bad-bg); color: #7d1a14; }
+  .result.neutral { background: var(--dim-bg); }
+  .attempts { display: grid; gap: 8px; }
+  .attempt { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .attempt .d { font-size: 13px; color: var(--muted); }
+  .refusal { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--bad-bg); color: #7d1a14; margin-top: 6px; }
+  .refusal.ok { background: var(--warn-bg); color: var(--warn); }
+  .audit { max-height: 360px; overflow-y: auto; font-family: var(--mono); font-size: 11.5px; }
+  .audit div { padding: 6px 0; border-bottom: 1px dashed var(--line); word-break: break-all; }
+  .o-previewed { color: #2f5bb7; } .o-created { color: var(--ok); } .o-refused { color: var(--bad); } .o-rejected { color: var(--warn); }
+  code.cmd { display: block; padding: 8px 10px; background: #1d2320; color: #e7efe9; border-radius: 8px; font-family: var(--mono); font-size: 12px; word-break: break-all; }
+  .err { color: var(--bad); margin-top: 8px; }
+  .hidden { display: none; }
+  input[type=text] { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; width: 180px; }
+  ol.rules { padding-left: 20px; margin: 6px 0 0; font-size: 13.5px; }
+  ol.rules li { margin-bottom: 4px; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff8; border-top-color: #fff; border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -2px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Restock Agent for Distru</h1>
+  <p class="lede">A LangGraph agent drafts purchase orders through an MCP server over Distru-shaped data.
+    <b>Code decides, the model explains:</b> quantities come from a fixed formula, Claude only reads the request and explains the draft,
+    and the server refuses any write that doesn't come from a preview it issued and a person approved.</p>
+  <span class="banner" id="modeBanner">Loading…</span>
+</header>
+
+<main>
+  <section>
+    <div class="steps" id="steps"></div>
+
+    <div class="card">
+      <h2>1 · Pick a request</h2>
+      <div class="presets" id="presets"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="runBtn" disabled>Run the agent</button>
+        <span class="src" id="runHint">Each run gets its own sandbox copy of the data.</span>
+      </div>
+      <div class="err" id="runErr"></div>
+    </div>
+
+    <div class="card hidden" id="clarifyCard">
+      <h2>Which vendor?</h2>
+      <p class="src">The model couldn't tell which vendor you meant, so the graph paused to ask.</p>
+      <div class="row" id="clarifyOpts"></div>
+    </div>
+
+    <div class="card hidden" id="planCard">
+      <h2>2 · Plan <span class="src">(plan_restock: deterministic code, no model)</span></h2>
+      <div class="kv" id="parsed" style="margin-bottom:10px"></div>
+      <p class="src mono">need = ceil(velocity × growth × (lead time + coverage)) − on hand − in transit → round up to case pack → raise to MOQ</p>
+      <div class="scroll"><table id="planTable"></table></div>
+      <ul class="notes" id="planNotes"></ul>
+    </div>
+
+    <div class="card hidden" id="previewCard">
+      <h2>3 · Preview <span class="src">(preview_purchase_order: a dry run that writes nothing)</span></h2>
+      <div class="kv" id="previewMeta" style="margin-bottom:10px"></div>
+      <div class="scroll"><table id="previewTable"></table></div>
+      <div class="row" style="margin-top:10px"><span class="spacer"></span><span class="total" id="previewTotal"></span></div>
+    </div>
+
+    <div class="card hidden" id="summaryCard">
+      <h2>4 · Explanation <span class="src" id="summarySrc"></span></h2>
+      <div class="summary" id="summary"></div>
+    </div>
+
+    <div class="card hidden" id="approveCard">
+      <h2>5 · Your decision <span class="src">(LangGraph interrupt: the graph is paused until you answer)</span></h2>
+      <div class="row">
+        <label class="src" for="who">Approved by</label>
+        <input type="text" id="who" value="web visitor" maxlength="40">
+        <button class="primary" id="approveBtn">Approve and create PO</button>
+        <button class="secondary" id="rejectBtn">Reject</button>
+      </div>
+      <div id="resultBox"></div>
+    </div>
+
+    <div class="card hidden" id="breakCard">
+      <h2>Try to break it</h2>
+      <p class="src">Each attempt calls the real <span class="mono">create_purchase_order</span> MCP tool in your sandbox. The refusal comes from the server's own checks, not from a prompt.</p>
+      <div class="attempts">
+        <div class="attempt"><div><b>Made-up preview id</b><div class="d">Send a preview_id the server never issued.</div></div><button class="danger" data-break="fake_id">Try</button></div>
+        <div class="attempt"><div><b>Skip the preview</b><div class="d">Send order lines directly, including the blocked missing-cost product.</div></div><button class="danger" data-break="direct_lines">Try</button></div>
+        <div class="attempt"><div><b>Stale preview</b><div class="d">Sell 3 units in the sandbox after the preview, then confirm it. Do this before you approve.</div></div><button class="danger" data-break="stale">Try</button></div>
+        <div class="attempt"><div><b>Expired preview</b><div class="d">Move the sandbox clock 11 minutes ahead, then confirm. Do this before you approve.</div></div><button class="danger" data-break="expire">Try</button></div>
+        <div class="attempt"><div><b>Reuse a preview</b><div class="d">After you approve or reject, send the same preview_id again.</div></div><button class="danger" data-break="reuse">Try</button></div>
+      </div>
+      <div id="breakOut"></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Audit log <span class="src">(this sandbox; append-only)</span></h2>
+      <div class="audit" id="audit"><span class="src">Every preview, write and refusal adds one line.</span></div>
+    </div>
+    <div class="card">
+      <h2>Guardrails, in server code</h2>
+      <ol class="rules">
+        <li>A PO can only be created from a <b>preview_id the server issued</b>, never from lines.</li>
+        <li>A preview is hashed with the stock it saw; if <b>stock changed</b> or it's <b>over 10 minutes old</b>, the write is refused.</li>
+        <li>A preview with a <b>blocked line</b> (missing cost, inactive vendor) can't be confirmed.</li>
+        <li>Each preview can be <b>used once</b>.</li>
+        <li>Every preview, write and refusal is <b>audited</b>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Use it from Claude</h2>
+      <p class="src">The same MCP server is live at this URL, with the same guardrails. Each connection gets a fresh sandbox.</p>
+      <code class="cmd" id="mcpUrl"></code>
+      <h3>Claude Code</h3>
+      <code class="cmd" id="ccCmd"></code>
+      <h3>Claude (web or desktop)</h3>
+      <p class="src">Settings → Connectors → Add custom connector, and paste the URL above. Then ask "what should I reorder from Vendor A?"</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => n == null ? "—" : "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const BLOCKING = ["MISSING_COST", "INACTIVE_VENDOR"];
+const STEPS = [["parse_request", "LLM"], ["plan_restock", "code"], ["preview_order", "code"], ["explain", "LLM"], ["approve", "you"], ["write", "code"], ["verify", "code"]];
+
+let presets = [], selected = null, run = null, busy = false, timer = null;
+
+const origin = location.origin;
+$("mcpUrl").textContent = origin + "/mcp";
+$("ccCmd").textContent = `claude mcp add --transport http distru-restock ${origin}/mcp`;
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({ error: "Bad response from server." }));
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+
+function flagChip(f) { return `<span class="chip flag ${BLOCKING.includes(f) ? "block" : ""}" title="${esc(f)}">${esc(f)}</span>`; }
+function statusChip(s) { return `<span class="chip ${esc(s)}">${esc(s.replace("_", " "))}</span>`; }
+
+function renderSteps() {
+  const s = run;
+  const done = new Set(), skipped = new Set();
+  let current = null;
+  if (s) {
+    if (s.parsed) done.add("parse_request");
+    if (s.plan) done.add("plan_restock");
+    if (s.preview) done.add("preview_order");
+    if (s.summary) done.add("explain");
+    if (s.plan && !s.preview && s.done) ["preview_order", "approve", "write", "verify"].forEach((x) => skipped.add(x));
+    if (s.interrupt?.kind === "approve") current = "approve";
+    if (s.interrupt?.kind === "clarify_vendor") current = "parse_request";
+    if (s.decision) done.add("approve");
+    if (s.result) done.add("write");
+    if (s.verification) done.add("verify");
+    if (s.result && s.result.action !== "created") skipped.add("verify");
+  }
+  $("steps").innerHTML = STEPS.map(([n, k]) =>
+    `<span class="step ${done.has(n) ? "done" : ""} ${current === n ? "current" : ""} ${skipped.has(n) ? "skipped" : ""}"><b>${n}</b> · ${k}</span>`).join("");
+}
+
+function renderPresets() {
+  $("presets").innerHTML = presets.map((p, i) =>
+    `<button class="preset ${selected === i ? "sel" : ""}" data-i="${i}"><div class="q">“${esc(p.request)}”</div><div class="s">${esc(p.shows)}</div></button>`).join("");
+  $("runBtn").disabled = selected === null || busy;
+}
+
+function renderPlan(plan, parsed) {
+  $("planCard").classList.remove("hidden");
+  $("parsed").innerHTML = parsed ? `
+    <dt>Vendor</dt><dd>${esc(parsed.vendor)} <span class="src">(lead time ${plan.vendor.lead_time_days} days${plan.vendor.minimum_order_quantity ? `, MOQ ${plan.vendor.minimum_order_quantity}` : ""}${plan.vendor.active ? "" : ", <b>inactive</b>"})</span></dd>
+    <dt>Coverage</dt><dd>${parsed.coverage_days} days after lead time → target ${plan.vendor.lead_time_days + parsed.coverage_days} days</dd>
+    <dt>Growth</dt><dd>×${parsed.growth_factor}</dd>` : "";
+  $("planTable").innerHTML = `<tr><th>Product</th><th title="units sold per day, last 60 days">60d/day</th><th title="units sold per day, last 14 days">14d/day</th><th>on hand</th><th>in transit</th><th title="ceil(velocity × growth × target days)">target</th><th title="target − on hand − in transit">need</th><th>case</th><th>qty</th><th class="l">status · flags</th></tr>` +
+    plan.lines.map((l) => `<tr class="${l.status === "blocked" ? "blocked" : (l.status === "excluded" || l.status === "no_reorder") ? "muted" : ""}">
+      <td><span class="mono">${esc(l.sku)}</span><br><span class="src">${esc(l.name)}</span></td><td>${l.daily_velocity.toFixed(2)}</td><td>${l.rate_14d.toFixed(2)}</td>
+      <td>${l.on_hand}</td><td>${l.in_transit}</td><td>${l.target_units}</td><td>${l.raw_need}</td><td>${l.units_per_case}</td>
+      <td><b>${l.qty}</b></td><td class="l wrap">${statusChip(l.status)} ${l.flags.map(flagChip).join("")}</td></tr>`).join("");
+  $("planNotes").innerHTML = plan.lines.filter((l) => l.notes.length).map((l) => `<li><span class="mono">${esc(l.sku)}</span>: ${esc(l.notes.join(" "))}</li>`).join("");
+}
+
+function renderPreview(p, sandbox) {
+  $("previewCard").classList.remove("hidden");
+  const offset = (sandbox?.clock_offset_minutes || 0) * 60000;
+  const tick = () => {
+    const left = new Date(p.expires_at).getTime() - (Date.now() + offset);
+    const el = $("countdown");
+    if (!el) return;
+    el.textContent = left > 0 ? `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")} left` : "expired";
+    el.style.color = left > 0 ? "" : "var(--bad)";
+  };
+  $("previewMeta").innerHTML = `
+    <dt>preview_id</dt><dd class="mono">${esc(p.preview_id)}</dd>
+    <dt>hash</dt><dd class="mono" title="${esc(p.hash)}">${esc(p.hash.slice(0, 24))}…</dd>
+    <dt>expires</dt><dd class="mono">${esc(p.expires_at)} · <span id="countdown"></span>${offset ? ` <span class="src">(sandbox clock +${sandbox.clock_offset_minutes} min)</span>` : ""}</dd>
+    <dt>confirmable</dt><dd>${p.confirmable ? "yes" : `<b style="color:var(--bad)">no</b>: ${esc(p.blocked_reasons.join("; "))}`}</dd>`;
+  clearInterval(timer); tick(); timer = setInterval(tick, 1000);
+  $("previewTable").innerHTML = `<tr><th>Product</th><th>qty</th><th>unit cost</th><th>line cost</th><th>stock before → after</th><th>days of cover after</th><th class="l">flags</th></tr>` +
+    p.lines.map((l) => `<tr><td><span class="mono">${esc(l.sku)}</span><br><span class="src">${esc(l.name)}</span></td><td><b>${l.qty}</b></td><td>${money(l.unit_cost)}</td><td>${money(l.line_cost)}</td>
+      <td>${l.stock_before} → ${l.stock_after}</td><td>${l.days_of_cover_after ?? "—"}</td><td class="l">${l.flags.map(flagChip).join("")}</td></tr>`).join("");
+  $("previewTotal").textContent = "Total " + money(p.total);
+}
+
+function renderResult(s) {
+  const r = s.result;
+  let html = "";
+  if (r?.action === "created") {
+    html = `<div class="result good"><b>✔ Created ${esc(r.purchase.purchase_number)}</b> · ${esc(r.purchase.status)} · ${money(r.purchase.total)}<br><span class="mono">${esc(r.purchase.id)}</span></div>`;
+    if (s.verification) {
+      html += s.verification.ok
+        ? `<div class="result neutral">✔ <b>Verified</b> with get_inventory: ${s.verification.checked.map((c) => `${esc(c.sku)} now ${c.actual_in_transit} in transit`).join(", ")}.</div>`
+        : `<div class="result bad">✘ Verification mismatch (not retried): ${esc(s.verification.mismatches.join("; "))}</div>`;
+    }
+  } else if (r?.action === "rejected") {
+    html = `<div class="result neutral">✘ Rejected. No purchase order was written; the preview is retired.</div>`;
+  } else if (r?.action === "refused") {
+    html = `<div class="result bad">✘ The server refused the write: <b>${esc(r.refusal?.reason)}</b>. ${esc(r.refusal?.message)}</div>`;
+  } else if (s.done && !s.preview) {
+    html = `<div class="result neutral">Nothing could be ordered, so no preview was made and the agent stopped. Nothing was written.</div>`;
+  }
+  $("resultBox").innerHTML = html;
+}
+
+function renderAudit(entries) {
+  $("audit").innerHTML = entries.length
+    ? entries.map((e) => `<div><span class="o-${esc(e.outcome)}"><b>${esc(e.outcome)}</b></span> ${esc(e.tool)}${e.reason ? ` · <b>${esc(e.reason)}</b>` : ""}<br>${esc(JSON.stringify(e))}</div>`).join("")
+    : `<span class="src">Every preview, write and refusal adds one line.</span>`;
+  $("audit").scrollTop = $("audit").scrollHeight;
+}
+
+function render() {
+  renderSteps();
+  renderPresets();
+  const s = run;
+  ["clarifyCard", "planCard", "previewCard", "summaryCard", "approveCard", "breakCard"].forEach((id) => $(id).classList.add("hidden"));
+  if (!s) return;
+  if (s.interrupt?.kind === "clarify_vendor") {
+    $("clarifyCard").classList.remove("hidden");
+    $("clarifyOpts").innerHTML = s.interrupt.options.map((o) => `<button class="secondary" data-vendor="${esc(o.id)}">${esc(o.name)}${o.active ? "" : " (inactive)"}</button>`).join("");
+  }
+  if (s.plan) renderPlan(s.plan, s.parsed);
+  if (s.preview) renderPreview(s.preview, s.sandbox);
+  if (s.summary) {
+    $("summaryCard").classList.remove("hidden");
+    $("summary").textContent = s.summary;
+    $("summarySrc").textContent = s.summary_source === "model" ? "(written by Claude just now; it cannot change quantities)"
+      : s.summary_source === "replay" ? "(written by Claude, replayed from a recorded run; it cannot change quantities)"
+      : "(template text: no recorded model answer for this state)";
+  }
+  if (s.preview || (s.done && s.plan)) {
+    $("approveCard").classList.remove("hidden");
+    const waiting = s.interrupt?.kind === "approve";
+    $("approveBtn").disabled = !waiting || busy;
+    $("rejectBtn").disabled = !waiting || busy;
+    $("approveBtn").parentElement.classList.toggle("hidden", !s.preview);
+    renderResult(s);
+  }
+  if (s.preview) {
+    $("breakCard").classList.remove("hidden");
+    const open = s.interrupt?.kind === "approve";
+    document.querySelectorAll("[data-break]").forEach((b) => {
+      const k = b.dataset.break;
+      b.disabled = busy || ((k === "stale" || k === "expire") && !open) || (k === "reuse" && !s.result);
+    });
+  }
+  renderAudit(s.audit || []);
+}
+
+function setBusy(on, label) {
+  busy = on;
+  $("runBtn").innerHTML = on && label === "run" ? `<span class="spin"></span> Running…` : "Run the agent";
+  render();
+}
+
+$("presets").addEventListener("click", (e) => {
+  const b = e.target.closest(".preset"); if (!b) return;
+  selected = Number(b.dataset.i); renderPresets();
+});
+
+$("runBtn").addEventListener("click", async () => {
+  $("runErr").textContent = ""; $("breakOut").innerHTML = "";
+  run = null; setBusy(true, "run");
+  try { run = await api("/api/run", { request: presets[selected].request }); }
+  catch (e) { $("runErr").textContent = e.message; }
+  setBusy(false);
+});
+
+async function resume(body) {
+  setBusy(true);
+  try { run = await api("/api/resume", { run_id: run.run_id, ...body }); }
+  catch (e) { $("runErr").textContent = e.message; }
+  setBusy(false);
+}
+$("approveBtn").addEventListener("click", () => resume({ decision: "approve", approved_by: $("who").value }));
+$("rejectBtn").addEventListener("click", () => resume({ decision: "reject", approved_by: $("who").value }));
+$("clarifyOpts").addEventListener("click", (e) => { const b = e.target.closest("[data-vendor]"); if (b) resume({ vendor_id: b.dataset.vendor }); });
+
+document.querySelectorAll("[data-break]").forEach((b) => b.addEventListener("click", async () => {
+  setBusy(true);
+  try {
+    const r = await api("/api/break", { run_id: run.run_id, kind: b.dataset.break });
+    run = r.run;
+    const d = r.detail || {};
+    const box = r.outcome === "created"
+      ? `<div class="refusal ok"><b>Unexpected: the write went through.</b> ${esc(JSON.stringify(d))}</div>`
+      : `<div class="refusal"><b>Refused${d.reason ? ": " + esc(d.reason) : " by the tool's input schema"}</b><br>${esc(r.note)}<br>${esc(d.message || "")}</div>`;
+    $("breakOut").innerHTML = box + $("breakOut").innerHTML;
+  } catch (e) { $("breakOut").innerHTML = `<div class="refusal">${esc(e.message)}</div>` + $("breakOut").innerHTML; }
+  setBusy(false);
+}));
+
+(async () => {
+  try {
+    const r = await api("/api/presets");
+    presets = r.presets; selected = 0;
+    $("modeBanner").textContent = r.llm_mode === "replay"
+      ? "Replay mode: Claude's answers were recorded from a real run. Planning, the guardrails and the writes all run live, in your own sandbox."
+      : `Live mode: Claude is called for each run (LLM_MODE=${r.llm_mode}).`;
+  } catch (e) { $("modeBanner").textContent = "Could not reach the demo server."; }
+  render();
+})();
+</script>
+</body>
+</html>

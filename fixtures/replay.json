@@ -1,0 +1,411 @@
+{
+  "d7e4b4344834e08c16fb3f28d13ceb25e49e5a617ee3586f20d10212f6d3e419": {
+    "step": "parse_request",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:07:54.364Z",
+    "input": {
+      "request": "restock vendor a for 6 weeks",
+      "vendors": [
+        {
+          "id": "a1f0c3b2-0003-4000-8000-000000000000",
+          "name": "Vendor A",
+          "legal_business_name": "Emerald Valley Farms LLC",
+          "active": true
+        },
+        {
+          "id": "b2e1d4c3-0004-4000-8000-000000000000",
+          "name": "Vendor B",
+          "legal_business_name": "Coastal Extracts Inc.",
+          "active": true
+        },
+        {
+          "id": "c3d2e5f4-0005-4000-8000-000000000000",
+          "name": "Vendor C",
+          "legal_business_name": "Sunset Confections Co.",
+          "active": false
+        }
+      ]
+    },
+    "output": {
+      "vendor_id": "a1f0c3b2-0003-4000-8000-000000000000",
+      "candidate_vendor_ids": [],
+      "coverage_days": 42,
+      "growth_factor": null
+    }
+  },
+  "5aa153b0c2291ee5fd84c5a3a7f2e01f92395fe30077294ea480de69526e93f7": {
+    "step": "explain",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:07:57.436Z",
+    "input": {
+      "request": "restock Vendor A for 6 weeks",
+      "vendor": "Vendor A",
+      "lead_time_days": 21,
+      "coverage_days": 42,
+      "target_days": 63,
+      "growth_factor": 1,
+      "minimum_order_quantity": null,
+      "ordered": [
+        {
+          "sku": "EVF-OG-PR1",
+          "name": "OG Kush Pre-Roll 1g",
+          "qty": 130,
+          "unit_cost": 3.5,
+          "line_cost": 455,
+          "stock_before": 0,
+          "stock_after": 130,
+          "days_of_cover_after": 65,
+          "flags": [],
+          "notes": []
+        },
+        {
+          "sku": "EVF-SD-V05",
+          "name": "Sour Diesel Vape 0.5g",
+          "qty": 50,
+          "unit_cost": 15,
+          "line_cost": 750,
+          "stock_before": 20,
+          "stock_after": 70,
+          "days_of_cover_after": 70,
+          "flags": [
+            "SALES_SPIKE"
+          ],
+          "notes": [
+            "Last 14 days sold 2.5/day vs 1/day over 60 days; the formula uses the 60-day rate."
+          ]
+        },
+        {
+          "sku": "EVF-WC-G10",
+          "name": "Wedding Cake Gummies 10pk",
+          "qty": 30,
+          "unit_cost": 9,
+          "line_cost": 270,
+          "stock_before": 70,
+          "stock_after": 100,
+          "days_of_cover_after": 67,
+          "flags": [],
+          "notes": []
+        },
+        {
+          "sku": "EVF-JH-F7",
+          "name": "Jack Herer Flower 7g",
+          "qty": 180,
+          "unit_cost": 22,
+          "line_cost": 3960,
+          "stock_before": 10,
+          "stock_after": 190,
+          "days_of_cover_after": 63,
+          "flags": [
+            "LARGE_ORDER"
+          ],
+          "notes": [
+            "Qty 180 is more than 3× the last PO quantity of 40."
+          ]
+        }
+      ],
+      "not_ordered": [
+        {
+          "sku": "EVF-BD-35",
+          "name": "Blue Dream Flower 3.5g",
+          "status": "no_reorder",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "sku": "EVF-GL-LR1",
+          "name": "Gelato Live Resin 1g",
+          "status": "blocked",
+          "flags": [
+            "MISSING_COST"
+          ],
+          "notes": [
+            "Unit cost is missing in Distru; this line cannot be ordered until it is set."
+          ]
+        }
+      ],
+      "total": 5435
+    },
+    "output": "Vendor A draft PO has 4 lines totaling 390 units at a total cost of $5,435.\n\nEach line is sized to last 63 days (21-day lead time plus 42 coverage days), using the 60-day sales rate with a growth factor of 1.\n\nSour Diesel Vape 0.5g (SALES_SPIKE): the last 14 days sold 2.5/day versus 1/day over 60 days. The quantity uses the 60-day rate, so it may run out sooner if the spike continues.\n\nJack Herer Flower 7g (LARGE_ORDER): 180 units is more than 3× the last PO of 40, and it is your biggest line at $3,960.\n\nBlue Dream Flower 3.5g: no reorder needed, so it is not on this PO.\n\nGelato Live Resin 1g (MISSING_COST): blocked because its unit cost is missing in Distru. It can't be ordered until the cost is set."
+  },
+  "c52406e05ef1d0085beae15b1260d04c4882cf9467c2ea1873ddbcfeb68f605a": {
+    "step": "parse_request",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:07:59.886Z",
+    "input": {
+      "request": "restock vendor b, we expect 20% growth",
+      "vendors": [
+        {
+          "id": "a1f0c3b2-0003-4000-8000-000000000000",
+          "name": "Vendor A",
+          "legal_business_name": "Emerald Valley Farms LLC",
+          "active": true
+        },
+        {
+          "id": "b2e1d4c3-0004-4000-8000-000000000000",
+          "name": "Vendor B",
+          "legal_business_name": "Coastal Extracts Inc.",
+          "active": true
+        },
+        {
+          "id": "c3d2e5f4-0005-4000-8000-000000000000",
+          "name": "Vendor C",
+          "legal_business_name": "Sunset Confections Co.",
+          "active": false
+        }
+      ]
+    },
+    "output": {
+      "vendor_id": "b2e1d4c3-0004-4000-8000-000000000000",
+      "candidate_vendor_ids": [],
+      "coverage_days": null,
+      "growth_factor": 1.2
+    }
+  },
+  "5878196d8333634678c3d7db050ab32d5b4d70a0c60b8167776b3926e287cb7e": {
+    "step": "explain",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:08:02.115Z",
+    "input": {
+      "request": "restock Vendor B, we expect 20% growth",
+      "vendor": "Vendor B",
+      "lead_time_days": 45,
+      "coverage_days": 30,
+      "target_days": 75,
+      "growth_factor": 1.2,
+      "minimum_order_quantity": 50,
+      "ordered": [
+        {
+          "sku": "CE-NL-C1",
+          "name": "Northern Lights Cartridge 1g",
+          "qty": 50,
+          "unit_cost": 14,
+          "line_cost": 700,
+          "stock_before": 20,
+          "stock_after": 70,
+          "days_of_cover_after": 140,
+          "flags": [],
+          "notes": []
+        },
+        {
+          "sku": "CE-PE-F35",
+          "name": "Pineapple Express Flower 3.5g",
+          "qty": 140,
+          "unit_cost": 11,
+          "line_cost": 1540,
+          "stock_before": 40,
+          "stock_after": 180,
+          "days_of_cover_after": 90,
+          "flags": [],
+          "notes": []
+        }
+      ],
+      "not_ordered": [
+        {
+          "sku": "CE-CBD-T30",
+          "name": "CBD Tincture 30ml",
+          "status": "excluded",
+          "flags": [
+            "NO_SALES_HISTORY"
+          ],
+          "notes": [
+            "No units sold in 60 days; left out of the order for a person to review."
+          ]
+        }
+      ],
+      "total": 2240
+    },
+    "output": "Draft order for Vendor B has 2 lines totaling 190 units, with a total cost of $2,240.\n\nEach line is sized to last 75 days (45 days of vendor lead time plus 30 days of coverage), using the 60-day sales rate multiplied by your 1.2 growth factor.\n\nCBD Tincture 30ml (CE-CBD-T30): NO_SALES_HISTORY means nothing sold in the last 60 days, so the formula had no rate to work from. It was left off the order, and it's up to you whether it needs separate review."
+  },
+  "e6aab55552331c00fce1f7b8f2d2d04e927a39f615ca0085b6e5e8d8f31db77f": {
+    "step": "parse_request",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:08:04.635Z",
+    "input": {
+      "request": "restock vendor a for 30 days",
+      "vendors": [
+        {
+          "id": "a1f0c3b2-0003-4000-8000-000000000000",
+          "name": "Vendor A",
+          "legal_business_name": "Emerald Valley Farms LLC",
+          "active": true
+        },
+        {
+          "id": "b2e1d4c3-0004-4000-8000-000000000000",
+          "name": "Vendor B",
+          "legal_business_name": "Coastal Extracts Inc.",
+          "active": true
+        },
+        {
+          "id": "c3d2e5f4-0005-4000-8000-000000000000",
+          "name": "Vendor C",
+          "legal_business_name": "Sunset Confections Co.",
+          "active": false
+        }
+      ]
+    },
+    "output": {
+      "vendor_id": "a1f0c3b2-0003-4000-8000-000000000000",
+      "candidate_vendor_ids": [],
+      "coverage_days": 30,
+      "growth_factor": null
+    }
+  },
+  "422282442989264cd44ba809b3db6e94608d3a88239a59f3f48bb484bc85e39f": {
+    "step": "explain",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:08:04.526Z",
+    "input": {
+      "request": "restock Vendor A for 30 days",
+      "vendor": "Vendor A",
+      "lead_time_days": 21,
+      "coverage_days": 30,
+      "target_days": 51,
+      "growth_factor": 1,
+      "minimum_order_quantity": null,
+      "ordered": [
+        {
+          "sku": "EVF-OG-PR1",
+          "name": "OG Kush Pre-Roll 1g",
+          "qty": 110,
+          "unit_cost": 3.5,
+          "line_cost": 385,
+          "stock_before": 0,
+          "stock_after": 110,
+          "days_of_cover_after": 55,
+          "flags": [],
+          "notes": []
+        },
+        {
+          "sku": "EVF-SD-V05",
+          "name": "Sour Diesel Vape 0.5g",
+          "qty": 40,
+          "unit_cost": 15,
+          "line_cost": 600,
+          "stock_before": 20,
+          "stock_after": 60,
+          "days_of_cover_after": 60,
+          "flags": [
+            "SALES_SPIKE"
+          ],
+          "notes": [
+            "Last 14 days sold 2.5/day vs 1/day over 60 days; the formula uses the 60-day rate."
+          ]
+        },
+        {
+          "sku": "EVF-WC-G10",
+          "name": "Wedding Cake Gummies 10pk",
+          "qty": 10,
+          "unit_cost": 9,
+          "line_cost": 90,
+          "stock_before": 70,
+          "stock_after": 80,
+          "days_of_cover_after": 53,
+          "flags": [],
+          "notes": []
+        },
+        {
+          "sku": "EVF-JH-F7",
+          "name": "Jack Herer Flower 7g",
+          "qty": 150,
+          "unit_cost": 22,
+          "line_cost": 3300,
+          "stock_before": 10,
+          "stock_after": 160,
+          "days_of_cover_after": 53,
+          "flags": [
+            "LARGE_ORDER"
+          ],
+          "notes": [
+            "Qty 150 is more than 3× the last PO quantity of 40."
+          ]
+        }
+      ],
+      "not_ordered": [
+        {
+          "sku": "EVF-BD-35",
+          "name": "Blue Dream Flower 3.5g",
+          "status": "no_reorder",
+          "flags": [],
+          "notes": []
+        },
+        {
+          "sku": "EVF-GL-LR1",
+          "name": "Gelato Live Resin 1g",
+          "status": "blocked",
+          "flags": [
+            "MISSING_COST"
+          ],
+          "notes": [
+            "Unit cost is missing in Distru; this line cannot be ordered until it is set."
+          ]
+        }
+      ],
+      "total": 4375
+    },
+    "output": "Vendor A draft PO has 4 lines totaling 310 units for $4,375.00.\n\nEach line is sized to last 51 days (21-day lead time plus 30 coverage days), at the 60-day sales rate times a growth factor of 1.\n\nSour Diesel Vape 0.5g (SALES_SPIKE): the last 14 days sold 2.5/day versus 1/day over 60 days. The quantity uses the 60-day rate, so it may not reflect the recent pace.\n\nJack Herer Flower 7g (LARGE_ORDER): the quantity of 150 is more than 3× the last PO of 40. This line is $3,300 of the total.\n\nBlue Dream Flower 3.5g: not ordered because the formula found no reorder needed.\n\nGelato Live Resin 1g (MISSING_COST): left out because its unit cost is missing in Distru. It can't be ordered until a cost is set."
+  },
+  "84a53e620708136d88cc574df384dfc5a91494f828202cfe5e6cb4e1e8a6eefe": {
+    "step": "parse_request",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:08:08.319Z",
+    "input": {
+      "request": "what should i reorder from the inactive vendor?",
+      "vendors": [
+        {
+          "id": "a1f0c3b2-0003-4000-8000-000000000000",
+          "name": "Vendor A",
+          "legal_business_name": "Emerald Valley Farms LLC",
+          "active": true
+        },
+        {
+          "id": "b2e1d4c3-0004-4000-8000-000000000000",
+          "name": "Vendor B",
+          "legal_business_name": "Coastal Extracts Inc.",
+          "active": true
+        },
+        {
+          "id": "c3d2e5f4-0005-4000-8000-000000000000",
+          "name": "Vendor C",
+          "legal_business_name": "Sunset Confections Co.",
+          "active": false
+        }
+      ]
+    },
+    "output": {
+      "vendor_id": "c3d2e5f4-0005-4000-8000-000000000000",
+      "candidate_vendor_ids": [],
+      "coverage_days": null,
+      "growth_factor": null
+    }
+  },
+  "468ab7ba035f89e87a5a105e9feaf9c11ef472107386bfd5d565bc582bade7a7": {
+    "step": "explain",
+    "model": "claude-sonnet-5-5",
+    "recorded_at": "2026-12-05T08:08:14.025Z",
+    "input": {
+      "request": "what should I reorder from the inactive vendor?",
+      "vendor": "Vendor C",
+      "lead_time_days": 14,
+      "coverage_days": 30,
+      "target_days": 44,
+      "growth_factor": 1,
+      "minimum_order_quantity": null,
+      "ordered": [],
+      "not_ordered": [
+        {
+          "sku": "SC-ZK-CH",
+          "name": "Zkittlez Chocolate Bar 100mg",
+          "status": "blocked",
+          "flags": [
+            "INACTIVE_VENDOR"
+          ],
+          "notes": [
+            "Vendor C is inactive; this line cannot be ordered."
+          ]
+        }
+      ],
+      "total": null
+    },
+    "output": "Your draft purchase order for Vendor C has 0 lines, 0 units, and no total cost, because the only product considered could not be ordered.\n\nEach eligible line would be sized to last 44 days (14-day vendor lead time plus 30 coverage days), at the 60-day sales rate times a growth factor of 1.\n\nSC-ZK-CH, Zkittlez Chocolate Bar 100mg: blocked with the flag INACTIVE_VENDOR. Vendor C is inactive, so this line cannot be ordered and is left off the draft. Nothing from this vendor will be purchased unless its status changes."
+  }
+}
