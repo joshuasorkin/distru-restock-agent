@@ -121,8 +121,11 @@ export function buildGraph(deps: { mcp: McpTools; llm: LlmSteps; checkpointer?: 
     const input: ExplainInput = {
       request: s.request,
       vendor: p.vendor.name,
+      lead_time_days: p.vendor.lead_time_days,
       coverage_days: p.coverage_days,
+      target_days: p.vendor.lead_time_days + p.coverage_days,
       growth_factor: p.growth_factor,
+      minimum_order_quantity: p.vendor.minimum_order_quantity,
       ordered: (s.preview?.lines ?? []).map((l) => ({
         sku: l.sku,
         name: l.name,

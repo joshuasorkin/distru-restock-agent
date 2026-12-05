@@ -41,8 +41,12 @@ export type ParsedRequest = z.infer<typeof ParsedRequestSchema>;
 export interface ExplainInput {
   request: string;
   vendor: string;
+  lead_time_days: number;
   coverage_days: number;
+  /** lead_time_days + coverage_days: the stock each line is sized to last */
+  target_days: number;
   growth_factor: number;
+  minimum_order_quantity: number | null;
   ordered: {
     sku: string;
     name: string;
@@ -77,7 +81,8 @@ The quantities were computed by a fixed formula and are final: never change, rou
 different quantities, and never recommend approving or rejecting.
 Write plain English, no markdown headings, at most 130 words:
 1. One sentence: vendor, how many lines and units, and the total cost.
-2. One sentence on why: the coverage target and any growth factor.
+2. One sentence on why: each line is sized to last target_days (the vendor lead time plus the
+   coverage days), at the 60-day sales rate times the growth factor.
 3. One short line per flagged or left-out product, saying what the flag means for the buyer.`;
 
 const REPLAY_FILE = new URL("../../fixtures/replay.json", import.meta.url);
@@ -108,7 +113,7 @@ export function templateSummary(x: ExplainInput): string {
   const units = x.ordered.reduce((t, l) => t + l.qty, 0);
   const lines = [
     `Order ${units} units across ${x.ordered.length} products from ${x.vendor} for $${(x.total ?? 0).toFixed(2)}.`,
-    `Quantities cover lead time plus ${x.coverage_days} days at ${x.growth_factor}× the 60-day sales rate.`,
+    `Each line is sized to last ${x.target_days} days (${x.lead_time_days}-day lead time + ${x.coverage_days} days of coverage) at ${x.growth_factor}× the 60-day sales rate.`,
     ...x.ordered.filter((l) => l.flags.length).map((l) => `${l.sku}: ${l.notes.join(" ")}`),
     ...x.not_ordered.filter((l) => l.flags.length).map((l) => `${l.sku} not ordered: ${l.notes.join(" ")}`),
   ];
@@ -148,7 +153,7 @@ export function createLlmSteps(mode: LlmMode = (process.env.LLM_MODE as LlmMode)
         }
         return ParsedRequestSchema.parse(hit.output);
       }
-      const structured = chat().withStructuredOutput(ParsedRequestSchema, { name: "restock_parameters" });
+      const structured = chat().withStructuredOutput(ParsedRequestSchema, { name: "restock_parameters", method: "jsonSchema" });
       const out = await structured.invoke([
         { role: "system", content: PARSE_SYSTEM },
         { role: "user", content: `Vendors:\n${JSON.stringify(vendors, null, 2)}\n\nRequest: ${request}` },
