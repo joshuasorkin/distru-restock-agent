@@ -1,0 +1,31 @@
+{
+  "name": "distru-restock-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "mcp": "tsx src/mcp/server.ts",
+    "agent": "tsx src/agent/cli.ts",
+    "web": "tsx src/web/server.ts",
+    "build": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@langchain/anthropic": "^1.6.7",
+    "@langchain/core": "^1.5.2",
+    "@langchain/langgraph": "^1.7.7",
+    "@langchain/mcp-adapters": "^2.0.3",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
