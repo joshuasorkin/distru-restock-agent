@@ -1,0 +1,36 @@
+# Deploy with: fly deploy --ha=false
+# One machine only: sessions and sandboxes live in memory.
+app = "distru-restock-agent"
+primary_region = "sjc"
+
+[build]
+
+[env]
+  LLM_MODE = "replay"
+  DISTRU_MODE = "fixture"
+  PORT = "8080"
+  MAX_SESSIONS = "60"
+  MAX_RUNS = "40"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 100
+    hard_limit = 200
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
