@@ -3,7 +3,6 @@
 A LangGraph agent that drafts purchase orders through an MCP server over Distru-shaped data, and writes nothing without a person's approval. Distru's AI Order Agent covers the selling side; this covers buying: what to reorder, from whom, and how much.
 
 **Live demo:** https://distru-restock-agent.fly.dev (the page, plus the hosted MCP endpoint at `https://distru-restock-agent.fly.dev/mcp`)
-**2-minute walkthrough:** _video link to come_
 
 ## Design principle: code decides, the model explains
 
@@ -115,3 +114,7 @@ The public site runs with `LLM_MODE=replay`. The two model steps answer from [`f
 - An eval suite: request-parsing accuracy and summary faithfulness (does every number in the summary match the preview?)
 - An approval web page for the buyer, linked from Slack or email, instead of the terminal
 - Undo: cancel a PO created by the agent within a short window
+
+## License
+
+MIT, see [LICENSE](LICENSE).
